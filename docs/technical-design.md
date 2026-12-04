@@ -28,10 +28,10 @@ mani follows `/Users/vistor/piwa/hall/laws/webapps/` for an offline-first crud w
   - `mani serve`: starts http server and ntfy scheduler.
   - `mani op person list|add|rename|rm`
   - `mani op sub list|add|edit|rm|pause|resume`
-  - `mani op stats [--person <name>]`
+  - `mani op stats [--person <name>]`: prints json `{monthly_cents, yearly_cents}`.
   - `mani op notify test|run`
   - `mani backup <file>`: takes a consistent snapshot via `VACUUM INTO`, refusing to overwrite an existing file.
-  - `mani --version`: prints build version metadata.
+  - `mani --version`: prints package version metadata (for example `0.1.0`).
 
 ## ntfy scheduler
 
