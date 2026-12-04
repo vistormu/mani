@@ -1,4 +1,4 @@
-import { createApp } from "./app";
+import { serveForever } from "./serve";
 import { Store } from "./store";
 
-export default createApp(new Store(process.env.MANI_DB ?? "mani.sqlite"));
+if (import.meta.main) await serveForever(new Store(process.env.MANI_DB ?? "mani.sqlite"));

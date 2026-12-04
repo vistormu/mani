@@ -35,10 +35,12 @@ mani follows `/Users/vistor/piwa/hall/laws/webapps/` for an offline-first crud w
 
 ## ntfy scheduler
 
-- ntfy topic url and optional auth token are configured via environment variables (`MANI_NTFY_URL`, `MANI_NTFY_TOKEN`) with optional override in server-side settings so secrets never need to leave the server if set via env.
-- a periodic job in `mani serve` (for example every hour and on startup) computes each active subscription's next renewal date in the configured timezone (`TZ`, default `UTC`).
-- if `days_until(next_renewal) <= notify_days_before` and `(subscription_id, next_renewal)` is not in the `notification_log` table, the server posts a notification to ntfy and records the row in `notification_log`.
-- `notification_log` is server-only and never synced to clients.
+- server env vars: `MANI_DB` (default `mani.sqlite`), `PORT` (default `3000`), `HOST` (default `0.0.0.0`), `MANI_STATIC_DIR` (default `./dist`), `MANI_NTFY_URL`, `MANI_NTFY_TOKEN`, and `TZ` (default `UTC`).
+- a synced `settings` row with id `ntfy_url` overrides `MANI_NTFY_URL`. `MANI_NTFY_TOKEN` is only sent when posting to the server-configured `MANI_NTFY_URL`, never to a synced override.
+- a periodic job in `mani serve` runs on startup and every hour, serialized across processes via a server-only `notification_lock` table.
+- if `days_until(next_renewal) <= notify_days_before` and `(subscription_id, next_renewal)` is not in `notification_log`, the server posts to ntfy and logs the row only after a 2xx response.
+- `notification_log` and `notification_lock` are server-only and never synced to clients.
+- shared validation bounds `anchor_date` years to `1900..2999` and caps `every_n` at 100 years per unit so all renewals remain valid four-digit calendar dates.
 
 ## verification
 
