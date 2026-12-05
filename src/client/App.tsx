@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useCallback, useEffect, useMemo, useState } from "preact/hooks";
 import { daysBetween } from "../shared/dates";
 import { cycle } from "../shared/recurrence";
 import { stats } from "../shared/stats";
@@ -97,6 +97,12 @@ export function App() {
     [liveSubs, selectedPersonId]
   );
 
+  const formOpen = editingSub !== null || settingsOpen;
+  const closeForms = useCallback(() => {
+    setEditingSub(null);
+    setSettingsOpen(false);
+  }, []);
+
   const commit = (ops: Op[]) => syncClient.commit(ops);
 
   const syncDotColor =
@@ -122,27 +128,49 @@ export function App() {
           <div className="fresco-lunette h-[184px] md:h-[206px] flex flex-col justify-between px-[18px] py-[16px] md:px-7 md:py-6">
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-2 px-4 md:px-7">
-              <div
-                className="h-[32px] px-3 md:px-3.5 bg-[#1C1610]/82 border border-[#E8D29B]/75 inline-flex items-center gap-2"
-                data-sync-status={store.status}
-              >
-                <span className="font-display font-bold text-[15px] md:text-[17px] tracking-[2.2px] uppercase text-[#FAF5E8] leading-none">
-                  MANI
-                </span>
-                <span
-                  aria-label={`Sync status: ${store.status}`}
-                  className="w-[6px] h-[6px] rounded-full shrink-0"
-                  style={{ backgroundColor: syncDotColor }}
-                />
-                <span className="hidden md:inline font-body italic text-[14px] text-[#E8D29B]/90 leading-none">
-                  {store.status}
-                </span>
-              </div>
+              {formOpen ? (
+                <button
+                  type="button"
+                  onClick={closeForms}
+                  aria-label="Back to ledger"
+                  className="h-[32px] px-3 md:px-3.5 bg-[#1C1610]/82 border border-[#E8D29B]/75 inline-flex items-center gap-2 cursor-pointer"
+                  data-sync-status={store.status}
+                >
+                  <span className="font-display font-bold text-[15px] md:text-[17px] tracking-[2.2px] uppercase text-[#FAF5E8] leading-none">
+                    MANI
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-[6px] h-[6px] rounded-full shrink-0"
+                    style={{ backgroundColor: syncDotColor }}
+                  />
+                  <span aria-hidden="true" className="hidden md:inline font-body italic text-[14px] text-[#E8D29B]/90 leading-none">
+                    {store.status}
+                  </span>
+                </button>
+              ) : (
+                <div
+                  className="h-[32px] px-3 md:px-3.5 bg-[#1C1610]/82 border border-[#E8D29B]/75 inline-flex items-center gap-2"
+                  data-sync-status={store.status}
+                >
+                  <span className="font-display font-bold text-[15px] md:text-[17px] tracking-[2.2px] uppercase text-[#FAF5E8] leading-none">
+                    MANI
+                  </span>
+                  <span
+                    aria-label={`Sync status: ${store.status}`}
+                    className="w-[6px] h-[6px] rounded-full shrink-0"
+                    style={{ backgroundColor: syncDotColor }}
+                  />
+                  <span className="hidden md:inline font-body italic text-[14px] text-[#E8D29B]/90 leading-none">
+                    {store.status}
+                  </span>
+                </div>
+              )}
 
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSettingsOpen(true)}
+                  onClick={() => { setEditingSub(null); setSettingsOpen(true); }}
                   aria-label="Settings"
                   className="btn-secondary h-[32px] w-[32px] md:w-auto md:px-3.5 inline-flex items-center justify-center gap-1.5"
                 >
@@ -151,7 +179,7 @@ export function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setEditingSub("new")}
+                  onClick={() => { setSettingsOpen(false); setEditingSub("new"); }}
                   className="btn-primary h-[32px] px-3.5 md:px-4 inline-flex items-center justify-center"
                 >
                   + Add
@@ -191,9 +219,27 @@ export function App() {
         <DentilCornice />
 
         {/* Body: Ionic Pilasters (Desktop) + Vellum Ledger */}
-        <div className="flex items-stretch flex-1 ledger-frame">
+        <div className={`flex items-stretch flex-1 ledger-frame${formOpen ? " ledger-frame--form" : ""}`}>
           <IonicPilaster />
 
+          {editingSub !== null ? (
+            <SubscriptionModal
+              key={editingSub === "new" ? "new" : editingSub.id}
+              subscription={editingSub === "new" ? null : editingSub}
+              people={livePeople}
+              defaultPersonIds={defaultPersonIds}
+              today={today}
+              onClose={closeForms}
+              onCommit={commit}
+            />
+          ) : settingsOpen ? (
+            <SettingsModal
+              people={livePeople}
+              ntfyUrl={ntfyUrl}
+              onClose={closeForms}
+              onCommit={commit}
+            />
+          ) : (
           <section className="ledger flex-1 min-w-0 surface-vellum px-[15px] pt-[18px] pb-2 md:px-7 md:py-6">
             {/* Person Filter Pills */}
             <nav aria-label="Filter by person" className="flex flex-wrap items-center gap-2">
@@ -363,32 +409,12 @@ export function App() {
               })}
             </div>
           </section>
+          )}
 
           <IonicPilaster />
         </div>
       </div>
 
-      {/* Add / Edit Subscription Modal */}
-      {editingSub !== null && (
-        <SubscriptionModal
-          subscription={editingSub === "new" ? null : editingSub}
-          people={livePeople}
-          defaultPersonIds={defaultPersonIds}
-          today={today}
-          onClose={() => setEditingSub(null)}
-          onCommit={commit}
-        />
-      )}
-
-      {/* Settings Modal */}
-      {settingsOpen && (
-        <SettingsModal
-          people={livePeople}
-          ntfyUrl={ntfyUrl}
-          onClose={() => setSettingsOpen(false)}
-          onCommit={commit}
-        />
-      )}
     </div>
   );
 }

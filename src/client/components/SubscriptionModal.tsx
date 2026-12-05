@@ -3,7 +3,6 @@ import { cycle } from "../../shared/recurrence";
 import type { Op } from "../../shared/sync";
 import type { Person, Subscription, Unit } from "../../shared/types";
 import { parseEuroCents, personColor } from "../format";
-import { DentilCornice } from "./Architecture";
 
 interface SubscriptionModalProps {
   subscription: Subscription | null;
@@ -49,7 +48,12 @@ export function SubscriptionModal({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === "SELECT" || (target instanceof HTMLInputElement && target.type === "date"))) {
+        return;
+      }
+      onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -131,24 +135,13 @@ export function SubscriptionModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[#1C1610] md:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="sub-modal-title"
-      onClick={e => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <div role="dialog" aria-labelledby="sub-modal-title" className="flex flex-1 min-w-0">
+    <form
+      onSubmit={handleSubmit}
+      className="subscription-sheet ledger ledger-panel surface-vellum flex-1 min-w-0 flex flex-col"
     >
-      <form
-        onSubmit={handleSubmit}
-        className="subscription-sheet surface-vellum w-full md:w-[524px] max-h-[92vh] md:max-h-[90vh] flex flex-col border-t-[1.5px] md:border-[1.5px] border-[#B0893E] shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden"
-      >
-        <DentilCornice compact />
-
-        <div className="flex-1 overflow-y-auto modal-body px-[19px] md:px-7 pt-5 pb-[18px] flex flex-col gap-4">
           {/* Header */}
-          <div className="flex items-center justify-between pb-[17px] border-b border-[#6B5D47]/35">
+          <div className="panel-head">
             <h2
               id="sub-modal-title"
               className="font-display font-bold text-[15px] md:text-[17px] tracking-[2.2px] uppercase text-[#1C1610] m-0"
@@ -302,7 +295,7 @@ export function SubscriptionModal({
           </div>
 
           {/* Active toggle */}
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex items-center justify-between">
             <span className="font-display font-bold text-[10px] tracking-[1.4px] uppercase text-[#1C1610]">
               Active
             </span>
@@ -331,10 +324,9 @@ export function SubscriptionModal({
               {error}
             </p>
           )}
-        </div>
 
         {/* Footer */}
-        <div className="mx-[19px] md:mx-7 pb-6 pt-[17px] border-t border-[#6B5D47]/35 flex items-center justify-between gap-3">
+        <div className="panel-foot">
           <div>
             {isEdit && (
               <button
@@ -365,7 +357,7 @@ export function SubscriptionModal({
             </button>
           </div>
         </div>
-      </form>
+    </form>
     </div>
   );
 }

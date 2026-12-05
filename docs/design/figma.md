@@ -16,16 +16,18 @@ approved visual source of truth for `mani`.
 | `00 — Foundations` | `59:11` | `680 × 981` | 9 color variables, 3 textures, 8 text styles, minimal buttons & controls |
 | `01 — Main View (Desktop)` | `56:4` | `1280 × 935` | centered `840px` marble pavilion, `48px` Ionic fluted columns, dentil cornices |
 | `02 — Main View (Mobile)` | `61:2` | `390 × 865` | full-bleed `390px` header + clean full-width vellum ledger (no side columns) |
-| `03 — Add / Edit Subscription (Desktop)` | `66:2` | `524px` modal | dentil cornice top, uniform `40px` fields, `36px` footer buttons |
-| `04 — Add / Edit Subscription (Mobile)` | `68:2` | `390 × 844` | bottom sheet over dimmed backdrop, stacked touch-friendly fields |
-| `05 — Settings (Desktop)` | `68:136` | `524px` modal | inline-editable `40px` people rows, dashed `+ Add person`, `NTFY TOPIC` |
-| `06 — Settings (Mobile)` | `68:276` | `390 × 844` | bottom sheet for household people and ntfy notifications |
+| `03 — Edit Subscription (Desktop, in-frame)` | `71:2` | `1280 × 882` | form replaces the ledger between the Ionic pilasters; padding `24px 36px 28px`, gap `18px` |
+| `04 — Edit Subscription (Mobile, in-frame)` | `71:900` | `390 × 819` | form directly below the second cornice; padding `20px 18px 26px`, gap `16px` |
+| `05 — Settings (Desktop, in-frame)` | `71:466` | `1280 × 824` | same in-frame panel; people rows `40px`, dashed `+ Add person`, `NTFY TOPIC` |
+| `06 — Settings (Mobile, in-frame)` | `71:1197` | `390 × 679` | same in-frame panel on mobile |
 
-reference screenshots are cached in `.cache/figma-definitive/` as `00-foundations`, `01-main-desktop` (`1280 × 935`), `02-main-mobile` (`390 × 865`), `03-edit-subscription` and `05-settings-desktop` (modal plus `48px` margin, `620px` wide), `04-edit-mobile` and `06-settings-mobile` (`390 × 844`). `bun run visual` writes live screenshots with the same names to `.cache/playwright-live/` and asserts matching dimensions (desktop modal heights may differ by a few px).
+- the pilasters are the exact Ionic capital (`48×44`), shaft with 5 flutes, and attic base (`48×40`) from `56:339`; geometry is in `.cache/figma-definitive/pilaster-spec.json`.
+- add/edit and settings are not popups: no backdrop, no bottom sheet. the lunette header, cornices and pilasters stay visible. the form keeps `role="dialog"`; `Escape`, `×`, `Cancel` and the `MANI` plaque return to the ledger.
+
+reference screenshots are cached in `.cache/figma-definitive/` as `00-foundations`, `01-main-desktop` (`1280 × 935`), `02-main-mobile` (`390 × 865`), `03-edit-subscription` (`1280 × 882`), `04-edit-mobile` (`390 × 819`), `05-settings-desktop` (`1280 × 824`), `06-settings-mobile` (`390 × 679`). `bun run visual` writes live screenshots with the same names to `.cache/playwright-live/` and asserts matching widths; in-frame heights may differ by up to `12px`.
 
 - `00 — Foundations` is a token reference only. it is not a screen and has no live counterpart.
 - the mock main frames draw progress-bar fills at fixed mock widths. the live bar fill follows the real cycle progress.
-- the mobile sheets carry a gold rule on the top edge only. `04` draws its title about `5px` higher than `06`. live keeps both titles at the `06` offset.
 
 ## tokens
 

@@ -1,0 +1,23 @@
+services:
+  mani:
+    image: ghcr.io/vistormu/mani:${MANI_VERSION:-latest}
+    build: .
+    container_name: mani
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MANI_PORT:-3000}:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      MANI_DB: /data/mani.sqlite
+      MANI_STATIC_DIR: /app/dist
+      TZ: ${TZ:-UTC}
+      MANI_NTFY_URL: ${MANI_NTFY_URL:-}
+      MANI_NTFY_TOKEN: ${MANI_NTFY_TOKEN:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

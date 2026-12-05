@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { Op } from "../../shared/sync";
 import type { Person } from "../../shared/types";
 import { PERSON_PALETTE, personColor } from "../format";
-import { DentilCornice } from "./Architecture";
 
 interface SettingsModalProps {
   people: Person[];
@@ -41,7 +40,8 @@ export function SettingsModal({ people, ntfyUrl, onClose, onCommit }: SettingsMo
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -172,24 +172,13 @@ export function SettingsModal({ people, ntfyUrl, onClose, onCommit }: SettingsMo
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[#1C1610] md:p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-modal-title"
-      onClick={e => {
-        if (e.target === e.currentTarget) onClose();
-      }}
+    <div role="dialog" aria-labelledby="settings-modal-title" className="flex flex-1 min-w-0">
+    <form
+      onSubmit={handleSave}
+      className="settings-sheet ledger ledger-panel surface-vellum flex-1 min-w-0 flex flex-col"
     >
-      <form
-        onSubmit={handleSave}
-        className="settings-sheet surface-vellum w-full md:w-[524px] max-h-[92vh] md:max-h-[90vh] flex flex-col border-t-[1.5px] md:border-[1.5px] border-[#B0893E] shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden"
-      >
-        <DentilCornice compact />
-
-        <div className="flex-1 overflow-y-auto modal-body px-[19px] md:px-7 pt-5 pb-[18px] flex flex-col gap-[17px]">
           {/* Header */}
-          <div className="flex items-center justify-between pb-[17px] border-b border-[#6B5D47]/35">
+          <div className="panel-head">
             <h2
               id="settings-modal-title"
               className="font-display font-bold text-[15px] md:text-[17px] tracking-[2.2px] uppercase text-[#1C1610] m-0"
@@ -279,10 +268,9 @@ export function SettingsModal({ people, ntfyUrl, onClose, onCommit }: SettingsMo
               {error}
             </p>
           )}
-        </div>
 
         {/* Footer */}
-        <div className="mx-[19px] md:mx-7 pb-6 pt-[17px] border-t border-[#6B5D47]/35 flex items-center justify-between gap-3">
+        <div className="panel-foot">
           <button
             type="button"
             disabled={testState === "sending" || saving}
@@ -299,7 +287,7 @@ export function SettingsModal({ people, ntfyUrl, onClose, onCommit }: SettingsMo
             Save
           </button>
         </div>
-      </form>
+    </form>
     </div>
   );
 }

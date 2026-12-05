@@ -58,4 +58,4 @@ mani follows `/Users/vistor/piwa/hall/laws/webapps/` for an offline-first crud w
 - single non-root container image with persistent sqlite database mounted at `/data`.
 - `GET /healthz` verifies sqlite readiness for container health checks and gatus.
 - dashboard icon served directly by the app.
-- container images published on git tags; deploy and restore steps will live in `docs/runbooks/`.
+- container images published on git tags; deploy and restore steps live in `docs/runbooks/`.

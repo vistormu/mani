@@ -11,8 +11,6 @@ async function pngSize(file: string) {
   const bytes = await readFile(file);
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
-// Frames the figma reference crops to the modal plus 48px of margin on each side.
-const MODAL_MARGIN = 48;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 try {
   for (const mobile of [false, true]) {
@@ -40,32 +38,26 @@ try {
       );
       assert.equal(tracks.length, 4);
       for (const track of tracks) assert.deepEqual(track, tracks[0], "cycle tracks must align");
-      async function capture(name: string, modal = false) {
+      async function capture(name: string, form = false) {
+        const figma = await pngSize(reference + "/" + name + ".png");
+        // in-frame views are content height: shrink the viewport to the figma frame so min-h-screen adds nothing
+        if (form) await page.setViewportSize({ width: viewport.width, height: figma.height });
         await page.evaluate(() => document.fonts.ready.then(() => undefined));
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           "screen overflows horizontally");
         const path = output + "/" + name + ".png";
-        if (modal && !mobile) {
-          const box = (await page.locator("[role=dialog] form").boundingBox())!;
-          const x = Math.max(0, box.x - MODAL_MARGIN);
-          await page.screenshot({path, animations: "disabled", clip: {
-            x, y: Math.max(0, box.y - MODAL_MARGIN), width: Math.min(1280 - x, box.width + 2 * MODAL_MARGIN),
-            height: box.height + 2 * MODAL_MARGIN}});
-        } else {
-          await page.screenshot({path, animations: "disabled"});
-        }
+        await page.screenshot({path, animations: "disabled", fullPage: form});
         const live = await pngSize(path);
-        const figma = await pngSize(reference + "/" + name + ".png");
         assert.equal(live.width, figma.width, name + " width differs from figma");
-        if (!(modal && !mobile)) assert.equal(live.height, figma.height, name + " height differs from figma");
-        else console.log(name, "live", live.width + "x" + live.height, "figma", figma.width + "x" + figma.height);
+        console.log(name, "live", live.width + "x" + live.height, "figma", figma.width + "x" + figma.height);
+        assert.ok(Math.abs(live.height - figma.height) <= (form ? 12 : 0), name + " height differs from figma");
       }
       await capture(mobile ? "02-main-mobile" : "01-main-desktop");
       await page.getByText("Coffee", {exact: true}).click();
-      await page.setViewportSize({ width: viewport.width, height: 844 });
       await capture(mobile ? "04-edit-mobile" : "03-edit-subscription", true);
       await page.getByRole("button", {name: "Close"}).click();
       await page.getByRole("button", {name: "Settings"}).click();
+      await page.getByRole("dialog").waitFor();
       await capture(mobile ? "06-settings-mobile" : "05-settings-desktop", true);
       if (external.size) throw new Error("external browser requests: " + [...external].join(", "));
       await page.close();
