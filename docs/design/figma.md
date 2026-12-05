@@ -49,9 +49,9 @@ figma variable collection: `mani` (9 colors, WEB syntax `var(--color-*)`).
 
 stored in `public/assets/` (zero external network requests):
 
-- `/assets/fresco.png` — Tiepolo sunlit-clouds & cerulean-sky ceiling fresco for the arched header lunette (with bottom-to-top umber scrim for contrast).
-- `/assets/texture-travertine.png` — seamless honed Roman travertine limestone (`multiply` over `--color-stone`).
-- `/assets/texture-vellum.png` — seamless handmade cream cotton vellum paper (`multiply` over `--color-vellum`).
+- `/assets/fresco.webp` — Tiepolo sunlit-clouds & cerulean-sky ceiling fresco for the arched header lunette (with bottom-to-top umber scrim for contrast).
+- `/assets/texture-travertine.webp` — seamless honed Roman travertine limestone (`multiply` over `--color-stone`).
+- `/assets/texture-vellum.webp` — seamless handmade cream cotton vellum paper (`multiply` over `--color-vellum`).
 
 ## typography
 
