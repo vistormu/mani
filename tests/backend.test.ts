@@ -1,4 +1,4 @@
-import { test, expect } from "bun:test";
+import { test, expect, spyOn } from "bun:test";
 import fc from "fast-check";
 import { existsSync, mkdtempSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -47,6 +47,44 @@ test("env token is only sent to MANI_NTFY_URL, never to a synced override", () =
     store.commit([{ kind: "put", table: "settings", id: "ntfy_url", fields: { value: env.MANI_NTFY_URL } }]);
     expect(reminderOptionsFromEnv(store, env)?.token).toBe("secret");
   } finally { store.db.close(); }
+});
+
+test("notification test posts to the selected topic with credentials scoped to the env URL", async () => {
+  const store = new Store(":memory:");
+  const app = createApp(store);
+  const envUrl = process.env.MANI_NTFY_URL;
+  const envToken = process.env.MANI_NTFY_TOKEN;
+  const sent: [string, string | null, string][] = [];
+  const fetchSpy = spyOn(globalThis, "fetch").mockImplementation(Object.assign(async (input: RequestInfo | URL) => {
+    const request = new Request(input);
+    sent.push([request.url, request.headers.get("authorization"), await request.text()]);
+    return new Response(null, { status: 200 });
+  }, { preconnect: fetch.preconnect }));
+  const post = (body?: string) => app.request("/api/notify/test", { method: "POST", body });
+  try {
+    const configured = "https://ntfy.example/env";
+    const saved = "https://ntfy.example/saved";
+    const draft = "https://ntfy.example/draft";
+    process.env.MANI_NTFY_URL = configured;
+    process.env.MANI_NTFY_TOKEN = "test-token";
+    expect((await post()).status).toBe(204);
+    store.commit([{ kind: "put", table: "settings", id: "ntfy_url", fields: { value: saved } }]);
+    expect((await post("{}")).status).toBe(204);
+    expect((await post(JSON.stringify({ url: draft }))).status).toBe(204);
+    expect((await post("null")).status).toBe(400);
+    expect((await post("{")).status).toBe(400);
+    expect(sent).toEqual([
+      [configured, "Bearer test-token", "mani test notification"],
+      [saved, null, "mani test notification"], [draft, null, "mani test notification"]
+    ]);
+  } finally {
+    fetchSpy.mockRestore();
+    if (envUrl === undefined) delete process.env.MANI_NTFY_URL;
+    else process.env.MANI_NTFY_URL = envUrl;
+    if (envToken === undefined) delete process.env.MANI_NTFY_TOKEN;
+    else process.env.MANI_NTFY_TOKEN = envToken;
+    store.db.close();
+  }
 });
 
 test("concurrent reminder runs never double-send", async () => {

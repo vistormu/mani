@@ -1,1 +1,387 @@
 @import "tailwindcss";
+@import "@fontsource/cinzel/400.css";
+@import "@fontsource/cinzel/700.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/700.css";
+
+:root {
+  --color-stone: #E4DAC6;
+  --color-vellum: #F8F4EA;
+  --color-obsidian: #1C1610;
+  --color-umber: #6B5D47;
+  --color-ivory: #FAF5E8;
+  --color-gold: #B0893E;
+  --color-gold-light: #E8D29B;
+  --color-crimson: #7D2E20;
+  --color-fresco: #3F6282;
+
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-stone);
+  color: var(--color-obsidian);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Self-hosted Villa Farnesina surfaces */
+.surface-travertine {
+  background-color: var(--color-stone);
+  background-image: url("/assets/texture-travertine.png");
+  background-blend-mode: multiply;
+  background-size: 480px 480px;
+  background-repeat: repeat;
+}
+
+.surface-vellum {
+  background-color: var(--color-vellum);
+  background-image: url("/assets/texture-vellum.png");
+  background-blend-mode: multiply;
+  background-size: 480px 480px;
+  background-repeat: repeat;
+}
+
+/* Pavilion frame shadow on desktop */
+.pavilion-shadow {
+  box-shadow:
+    0 24px 56px rgba(28, 22, 16, 0.18),
+    0 4px 14px rgba(28, 22, 16, 0.1);
+}
+
+/* Arched Tiepolo ceiling fresco lunette */
+.fresco-lunette {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 64px 64px 2px 2px;
+  background-color: #3a3026;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(28, 22, 16, 0.14) 0%,
+      rgba(28, 22, 16, 0.08) 42%,
+      rgba(28, 22, 16, 0.68) 100%
+    ),
+    url("/assets/fresco.png");
+  background-size: cover;
+  background-position: center 42%;
+  box-shadow: inset 0 0 24px rgba(28, 22, 16, 0.35);
+}
+
+@media (min-width: 768px) {
+  .fresco-lunette {
+    border-radius: 112px 112px 2px 2px;
+  }
+}
+
+/* Classical carved marble dentil cornice */
+.dentil-cornice {
+  position: relative;
+  height: 20px;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    #f6f0e2 0%,
+    #e5dbc7 26%,
+    #cbbda3 52%,
+    #eee6d6 78%,
+    #d4c6ab 100%
+  );
+  border-top: 1px solid rgba(176, 137, 62, 0.55);
+  border-bottom: 1.5px solid var(--color-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 245, 0.85);
+}
+
+.dentil-cornice::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 5px;
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f7f2e6 0px,
+    #f7f2e6 8px,
+    rgba(107, 93, 71, 0.42) 8px,
+    rgba(107, 93, 71, 0.42) 10px,
+    transparent 10px,
+    transparent 16px
+  );
+  filter: drop-shadow(0 1px 0 rgba(107, 93, 71, 0.45));
+}
+
+.dentil-cornice--compact {
+  height: 16px;
+}
+
+.dentil-cornice--compact::after {
+  top: 4px;
+  height: 7px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f7f2e6 0px,
+    #f7f2e6 7px,
+    rgba(107, 93, 71, 0.42) 7px,
+    rgba(107, 93, 71, 0.42) 9px,
+    transparent 9px,
+    transparent 14px
+  );
+}
+
+/* Palazzo Uffizi button variants */
+.btn-primary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-obsidian);
+  background: linear-gradient(112deg, #E8D29B 0%, #B0893E 45%, #866424 76%, #C9A860 100%);
+  border: 1px solid rgba(134, 100, 36, 0.75);
+  box-shadow: inset 0 1px 0 rgba(250, 245, 232, 0.45);
+  cursor: pointer;
+  transition: filter 140ms ease, transform 100ms ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-primary:active {
+  transform: translateY(0.5px);
+}
+
+.btn-secondary {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  background-color: rgba(28, 22, 16, 0.8);
+  border: 1px solid rgba(232, 210, 155, 0.8);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(28, 22, 16, 0.94);
+}
+
+.btn-surface {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-obsidian);
+  background-color: var(--color-stone);
+  background-image: url("/assets/texture-travertine.png");
+  background-blend-mode: multiply;
+  background-size: 320px 320px;
+  border: 1px solid rgba(107, 93, 71, 0.45);
+  cursor: pointer;
+  transition: border-color 140ms ease, filter 140ms ease;
+}
+
+.btn-surface:hover {
+  border-color: var(--color-gold);
+}
+
+.btn-danger {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+  background-color: rgba(125, 46, 32, 0.08);
+  border: 1px solid var(--color-crimson);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.btn-danger:hover {
+  background-color: rgba(125, 46, 32, 0.15);
+}
+
+/* Uniform 40px form fields */
+.mani-field {
+  height: 40px;
+  background-color: var(--color-vellum);
+  border: 1px solid rgba(107, 93, 71, 0.45);
+  color: var(--color-obsidian);
+  outline: none;
+  transition: border-color 140ms ease;
+}
+
+.mani-field:focus,
+.mani-field:focus-within {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+
+/* Cycle progress bars */
+.progress-fill-fresco {
+  background: linear-gradient(90deg, #27415A 0%, #5B81A3 100%);
+}
+
+.progress-fill-crimson {
+  background: linear-gradient(90deg, #6E2317 0%, #C04B37 100%);
+}
+
+/* Fluted Ionic column shaft */
+.ionic-flutes {
+  background-color: #ece4d2;
+  background-image: linear-gradient(
+    90deg,
+    #d8ccb4 0%,
+    #f5efe1 12%,
+    #d4c6ab 22%,
+    #f6f1e4 34%,
+    #d3c5aa 46%,
+    #f6f1e4 58%,
+    #d3c5aa 70%,
+    #f5efe1 84%,
+    #d8ccb4 100%
+  );
+  border-left: 1px solid rgba(107, 93, 71, 0.28);
+  border-right: 1px solid rgba(107, 93, 71, 0.28);
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.surface-travertine, .btn-surface {
+  background-image: linear-gradient(#ffffff55, #ffffff55), url("/assets/texture-travertine.png");
+  background-blend-mode: soft-light, multiply;
+}
+.surface-vellum {
+  background-color: #fcf9f0;
+}
+.dentil-cornice {
+  flex-shrink: 0;
+  background: linear-gradient(#fff9e7 0 9%, #99825c 10%, #ecdfc3 24%, #d2c19e 66%, #ae9b77 75%, #f9f2df 80% 92%, #453821 94%);
+}
+.dentil-cornice::after {
+  left: 12px;
+  right: 12px;
+  background: repeating-linear-gradient(90deg, #f8eed5 0px, #daceb3 6px, #a18d67 7px, transparent 8px 12px);
+}
+.dentil-cornice--compact {height: 20px}
+.fresco-lunette {background-position: center; border-width: 2px}
+.fresco-lunette button, [data-sync-status] { flex-shrink: 0 }
+[role="dialog"] form {border-width: 1px}
+[role="dialog"] .btn-primary {min-width: 70px}
+.mani-field input {min-width: 0}
+#settings-modal-title {letter-spacing: 0}
+@media (min-width:768px) {
+  .dentil-cornice:not(.dentil-cornice--compact) {height: 26px}
+  .dentil-cornice:not(.dentil-cornice--compact)::after {top: 6px; height: 10px; background-size: 15px 100%}
+  .subscription-row {min-height: 84px}
+  .subscription-row.surface-travertine {min-height: 76px}
+  .subscription-row.surface-vellum:not(.urgent) {border-color: #b6a68138}
+}
+@media (max-width:767px) {
+  .ledger-frame {
+    padding: 14px 15px 8px;
+    background: linear-gradient(90deg, #c0b49a, #f7eed9 3%, #ac9c7e 3.8%, #dccfb8 4% 96%, #aa997b 96.2%, #f6ecd7 97%, #c1b399);
+    box-shadow: inset 0 0 0 1px #887657;
+  }
+  .ledger {border:1px solid #b1a184;box-shadow: inset 0 2px 6px #59482b40}
+  .subscription-row {min-height:96px}
+  .subscription-row.surface-travertine {min-height:88px}
+  .subscription-sheet {height: min(772px, 92dvh)}
+  .settings-sheet {height: min(664px, 90dvh)}
+  [role="dialog"] h2 {letter-spacing:0}
+}
+.surface-vellum {
+  background-image: linear-gradient(#f8f4ea55, #f8f4ea55), url("/assets/texture-vellum.png");
+  background-blend-mode: normal, multiply;
+}
+[role="dialog"] button[aria-label="Close"] {font: 18px/1 Georgia, serif;letter-spacing: 0}
+[role="dialog"] button[aria-label^="Remove "] {font: 16px/1 Georgia, serif; opacity: .6}
+[role="dialog"] button[aria-label^="Remove "]:hover {opacity: 1}
+[role="dialog"] .btn-primary {padding-inline: 16px}
+.subscription-sheet input[autofocus], .subscription-sheet input[name="subscriptionName"] {border-color: var(--color-gold)}
+.mani-date {position:relative}
+.mani-date span {position:absolute;inset: 0;display:flex;align-items:center;padding:0 12px;pointer-events:none}
+.mani-date:not(:focus-within) input {color:transparent}
+.mani-date:not(:focus-within) input::-webkit-calendar-picker-indicator {opacity:0}
+.mani-date:focus-within span {visibility:hidden}
+.settings-sheet .mani-field button:last-child {width:12px}
+.fresco-lunette .btn-secondary svg {width: 12px}
+@media (max-width:767px) {
+  .ledger > nav + div {margin-block:11px}
+  .ledger [aria-pressed], [data-sync-status] {padding-inline: 11px}
+  .ledger .subscription-row:not(.surface-travertine):not(.urgent) {border-color:var(--color-umber)}
+  .ledger .subscription-row .overflow-hidden {outline:1px solid #6b5d4770;outline-offset:-1px}
+  .subscription-sheet > .overflow-y-auto {gap:14px}
+  .subscription-sheet > .overflow-y-auto > div:first-child {padding-bottom:8px}
+  .subscription-sheet .grid-cols-1 {gap:14px}
+  .subscription-sheet [role="switch"] {flex-shrink:0}
+  .subscription-sheet > .overflow-y-auto > div:has([role="switch"]) {padding-top:2px}
+  .subscription-sheet .btn-primary {min-width:60px}
+}
+.mani-field {border-color: #968b74}
+.mani-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5' stroke='%236B5D47' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+@media (min-width:768px) {
+  .modal-body {padding-top: 23px}
+}
+@media (max-width:767px) {
+  /* Mobile sheets: only the top edge carries the gold rule. */
+  [role="dialog"] form {border-width: 1.5px 0 0}
+}
+[role="dialog"] form > div:last-child,
+[role="dialog"] .overflow-y-auto > div:first-child {border-color:#9c927c}
+@media (max-width:767px) {
+  .ledger-frame {position:relative}
+  .ledger-frame::before {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:14px;
+    background:
+      linear-gradient(45deg, transparent 47%, #928162 50%, transparent 53%) left / 15px 100% no-repeat,
+      linear-gradient(-45deg, transparent 47%, #928162 50%, transparent 53%) right / 15px 100% no-repeat,
+      linear-gradient(#f7efdc, #d5c7aa 30%, #e8dfcb 82%, #a28f71 95%, #d2c2a8);
+  }
+  .ledger nav button {padding-inline:11px}
+}

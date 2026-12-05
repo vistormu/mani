@@ -18,7 +18,7 @@ mani follows `/Users/vistor/piwa/hall/laws/webapps/` for an offline-first crud w
 - deletes are tombstones (`deleted = 1`, bumped `rev`). deleting an already deleted row succeeds.
 - conflicts resolve as last write wins in server arrival order. invalid ops roll back to a savepoint, appear in `rejected`, and the response returns authoritative rows in `changes`.
 - if `since > server_rev`, the server responds with `reset: true` and all live rows so the client replaces its local store.
-- client triggers sync on launch, shortly after local writes, on `online`, on visibility change, and periodically while visible. failed syncs remain silent in the outbox and show only through a subtle sync indicator.
+- client triggers sync on launch, shortly after local writes, on `online`, on visibility change, and periodically while visible. failed syncs remain silent in the outbox and show only through a subtle sync indicator. ops the server rejects are dropped after the authoritative rows replace local state, and the ledger shows a dismissible "n changes were not accepted" line. the client falls back to its in-flight guard when `navigator.locks` is missing (plain-http origins).
 - pwa service worker precaches the app shell under a build-versioned cache name, activates on next launch, and uses a no-op unregistering worker in dev mode.
 
 ## cli and domain services
@@ -39,6 +39,7 @@ mani follows `/Users/vistor/piwa/hall/laws/webapps/` for an offline-first crud w
 - a synced `settings` row with id `ntfy_url` overrides `MANI_NTFY_URL`. `MANI_NTFY_TOKEN` is only sent when posting to the server-configured `MANI_NTFY_URL`, never to a synced override.
 - a periodic job in `mani serve` runs on startup and every hour, serialized across processes via a server-only `notification_lock` table.
 - if `days_until(next_renewal) <= notify_days_before` and `(subscription_id, next_renewal)` is not in `notification_log`, the server posts to ntfy and logs the row only after a 2xx response.
+- `POST /api/notify/test` sends one test message ("mani test notification") to an optional `{url}` draft topic, falling back to the effective configured topic. it returns `204` on delivery, `400` for a missing or non-http(s) url, and `502` when ntfy fails. the token is sent only to `MANI_NTFY_URL`, and redirects are refused.
 - `notification_log` and `notification_lock` are server-only and never synced to clients.
 - shared validation bounds `anchor_date` years to `1900..2999` and caps `every_n` at 100 years per unit so all renewals remain valid four-digit calendar dates.
 
