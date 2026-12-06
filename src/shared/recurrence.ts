@@ -39,10 +39,10 @@ export function cycle(sub: Schedule, today: string): Cycle {
   }
 
   const renewal = at(k);
-  const cycle_start = k === 0 ? anchor : at(k - 1);
+  const cycle_start = at(k - 1);
   const end = toDayNumber(renewal);
   const start = toDayNumber(cycle_start);
-  const progress = todayDay <= anchorDay || todayDay === end || end <= start
+  const progress = todayDay === end || end <= start
     ? 0
     : Math.min(1, Math.max(0, (todayDay - start) / (end - start)));
   return { cycle_start, renewal, progress };

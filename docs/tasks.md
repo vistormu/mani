@@ -13,7 +13,7 @@ sha256 from `shasum -a 256 tests/acceptance/*.ts` before backend implementation.
 
 ~~~
 aeae6f80105fa0682d1a4ae70fe8eea326b0767af2e37430574423082e0d97b9  tests/acceptance/cli.acceptance.test.ts
-df65c7b45944fea60c2ab1c53d6a2e8a3783a1bb6163e7ea210549e26c9d59aa  tests/acceptance/domain.acceptance.test.ts
+d17fe1161a6f8280809aaa3e4772afba7ecada2e0f3e13c0d1a50ffd4dde31a4  tests/acceptance/domain.acceptance.test.ts
 02ff4b15a0f5714365fb0df1e0618371ebf93fa17109aa26abcb4d3938044574  tests/acceptance/ntfy.acceptance.test.ts
 4b3e120868ac33c9743e80ff777b99946db93e35c3708d0eebc166e0c461c568  tests/acceptance/sync.acceptance.test.ts
 ~~~
