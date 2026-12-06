@@ -167,3 +167,35 @@ test("send test posts to the draft topic and reports delivery failures", async (
     sink.close();
   }
 });
+
+test("progress bar uses owner colors and mobile inputs stay at least 16px", async ({page}) => {
+  const codexBg = await row(page, "Codex").getByTestId("cycle-progress-fill").evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(codexBg).toContain("rgb(39, 65, 90)");
+  expect(codexBg).toContain("rgb(91, 129, 163)");
+
+  const coffeeBg = await row(page, "Coffee").getByTestId("cycle-progress-fill").evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(coffeeBg).toContain("rgb(63, 98, 130)");
+  expect(coffeeBg).toContain("rgb(125, 46, 32)");
+
+  await button(page, "Ana").click();
+  await addSubscription(page, "Ana News");
+  const anaBg = await row(page, "Ana News").getByTestId("cycle-progress-fill").evaluate(el => getComputedStyle(el).backgroundImage);
+  expect(anaBg).toContain("rgb(110, 35, 23)");
+  expect(anaBg).toContain("rgb(192, 75, 55)");
+
+  await page.setViewportSize({width: 390, height: 865});
+  const assertMinFontSize = async () => {
+    const sizes = await page.locator("input, select, textarea").evaluateAll(els =>
+      els.map(el => Number.parseFloat(getComputedStyle(el).fontSize))
+    );
+    expect(sizes.length).toBeGreaterThan(0);
+    for (const size of sizes) expect(size).toBeGreaterThanOrEqual(16);
+  };
+
+  await button(page, "+ Add").click();
+  await assertMinFontSize();
+  await button(page, "Close").click();
+
+  await button(page, "Settings").click();
+  await assertMinFontSize();
+});

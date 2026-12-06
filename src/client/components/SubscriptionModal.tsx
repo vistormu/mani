@@ -188,7 +188,7 @@ export function SubscriptionModal({
                   required
                   value={amount}
                   onInput={e => setAmount((e.currentTarget as HTMLInputElement).value)}
-                  className="w-full h-full bg-transparent border-0 outline-none font-display font-bold text-[15px] text-[#1C1610]"
+                  className="w-full h-full bg-transparent border-0 outline-none font-display font-bold text-[16px] md:text-[15px] text-[#1C1610]"
                 />
               </div>
             </label>
@@ -206,7 +206,7 @@ export function SubscriptionModal({
                   aria-label="Every count"
                   value={everyN}
                   onInput={e => setEveryN((e.currentTarget as HTMLInputElement).value)}
-                  className="mani-field w-[58px] shrink-0 px-3 font-display font-bold text-[15px] text-center"
+                  className="mani-field w-[58px] shrink-0 px-3 font-display font-bold text-[16px] md:text-[15px] text-center"
                 />
                 <select
                   aria-label="Recurrence unit"
@@ -236,9 +236,9 @@ export function SubscriptionModal({
                 required
                 value={nextPayment}
                 onInput={e => setNextPayment((e.currentTarget as HTMLInputElement).value)}
-                className="mani-field w-full px-3 font-body font-medium text-[15px] md:text-[16px]"
+                className="mani-field w-full px-3 font-body font-medium text-[16px]"
               />
-                <span aria-hidden="true">{nextPayment}</span>
+                <span aria-hidden="true" className="font-body font-medium text-[16px]">{nextPayment}</span>
               </div>
             </label>
 
@@ -253,7 +253,7 @@ export function SubscriptionModal({
                   step={1}
                   value={remindBefore}
                   onInput={e => setRemindBefore((e.currentTarget as HTMLInputElement).value)}
-                  className="w-full h-full bg-transparent border-0 outline-none font-display font-bold text-[15px] text-[#1C1610]"
+                  className="w-full h-full bg-transparent border-0 outline-none font-display font-bold text-[16px] md:text-[15px] text-[#1C1610]"
                 />
                 <span className="font-display font-bold text-[10px] tracking-[1.2px] uppercase text-[#6B5D47] shrink-0 select-none">
                   Days

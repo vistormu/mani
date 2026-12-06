@@ -7,7 +7,7 @@ import type { Person, Subscription } from "../shared/types";
 import { DentilCornice, GearIcon, IonicPilaster, OrnamentalDivider } from "./components/Architecture";
 import { SettingsModal } from "./components/SettingsModal";
 import { SubscriptionModal } from "./components/SubscriptionModal";
-import { formatCadence, formatCurrency, formatRenewal, localToday, personColor } from "./format";
+import { formatCadence, formatCurrency, formatRenewal, localToday, personColor, progressFillBackground } from "./format";
 import { syncClient, type ClientStoreState } from "./sync";
 
 const URGENT_DAYS = 3;
@@ -59,6 +59,10 @@ export function App() {
   }, [livePeople, selectedPersonId]);
 
   const peopleById = useMemo(() => new Map<string, Person>(livePeople.map(p => [p.id, p])), [livePeople]);
+  const personColorById = useMemo(
+    () => new Map<string, string>(livePeople.map((p, index) => [p.id, personColor(p.color, index)])),
+    [livePeople]
+  );
 
   const ntfyUrl = useMemo(() => {
     const row = store.state.settings.find(s => s.id === "ntfy_url" && !s.deleted);
@@ -349,6 +353,10 @@ export function App() {
 
                 const progressPct =
                   currentCycle.progress > 0 ? Math.max(2, Math.round(currentCycle.progress * 1000) / 10) : 0;
+                const ownerColors = sub.person_ids
+                  .map(id => personColorById.get(id))
+                  .filter((c): c is string => Boolean(c));
+                const progressBackground = progressFillBackground(ownerColors);
 
                 return (
                   <button
@@ -391,8 +399,9 @@ export function App() {
                     <div className="mt-2.5 md:mt-3 flex items-center gap-3 md:gap-4">
                       <div className="flex-1 h-[6px] bg-[#6B5D47]/10 overflow-hidden">
                         <div
-                          className={`h-full ${urgent ? "progress-fill-crimson" : "progress-fill-fresco"}`}
-                          style={{ width: `${progressPct}%` }}
+                          data-testid="cycle-progress-fill"
+                          className="h-full"
+                          style={{ width: `${progressPct}%`, background: progressBackground }}
                         />
                       </div>
                       <span

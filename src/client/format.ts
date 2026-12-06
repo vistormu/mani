@@ -15,6 +15,27 @@ export function personColor(color: string | undefined, index: number): string {
   return PERSON_PALETTE[index % PERSON_PALETTE.length]!;
 }
 
+const PALETTE_GRADIENTS: Record<string, string> = {
+  "#3F6282": "linear-gradient(90deg, #27415A 0%, #5B81A3 100%)",
+  "#7D2E20": "linear-gradient(90deg, #6E2317 0%, #C04B37 100%)",
+  "#B0893E": "linear-gradient(90deg, #866424 0%, #D4B26A 100%)",
+  "#6B5D47": "linear-gradient(90deg, #4F4332 0%, #8C7B60 100%)"
+};
+
+/** Returns the CSS background for a subscription's cycle progress fill based on its owners' colors. */
+export function progressFillBackground(colors: string[]): string {
+  const unique = colors.filter((c, i) => c.trim().length > 0 && colors.indexOf(c) === i);
+  if (unique.length === 0) return PALETTE_GRADIENTS[PERSON_PALETTE[0]]!;
+  if (unique.length === 1) {
+    const color = unique[0]!;
+    return (
+      PALETTE_GRADIENTS[color.toUpperCase()] ??
+      `linear-gradient(90deg, color-mix(in srgb, ${color} 82%, #1C1610) 0%, color-mix(in srgb, ${color} 82%, #FAF5E8) 100%)`
+    );
+  }
+  return `linear-gradient(90deg, ${unique.join(", ")})`;
+}
+
 /** Formats euro cents as €90.99 or €1,091.88. */
 export function formatCurrency(cents: number): string {
   const euros = cents / 100;

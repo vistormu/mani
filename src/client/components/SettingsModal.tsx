@@ -243,7 +243,7 @@ export function SettingsModal({ people, ntfyUrl, onClose, onCommit }: SettingsMo
                   appendDraftPerson(newName);
                 }
               }}
-              className="h-[40px] w-full px-3 bg-transparent border border-dashed border-[#6B5D47]/65 font-body italic text-[15px] text-[#1C1610] placeholder:text-[#6B5D47]/80 outline-none focus:border-[#B0893E]"
+              className="h-[40px] w-full px-3 bg-transparent border border-dashed border-[#6B5D47]/65 font-body italic text-[16px] text-[#1C1610] placeholder:text-[#6B5D47]/80 outline-none focus:border-[#B0893E]"
             />
           </div>
 

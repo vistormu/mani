@@ -243,15 +243,6 @@ body {
   box-shadow: 0 0 0 1px var(--color-gold);
 }
 
-/* Cycle progress bars */
-.progress-fill-fresco {
-  background: linear-gradient(90deg, #27415A 0%, #5B81A3 100%);
-}
-
-.progress-fill-crimson {
-  background: linear-gradient(90deg, #6E2317 0%, #C04B37 100%);
-}
-
 /* Ionic pilaster (figma 56:339): travertine body, cylindrical shaft shading, 5 flutes */
 .ionic-pilaster {
   background-color: #e4dac6;
@@ -388,4 +379,11 @@ input[type="number"] {
   .panel-head {padding-bottom:16px}
   .panel-foot {padding-top:16px}
   .ledger-panel .grid-cols-1 {gap:16px}
+}
+@media (max-width:767px), (pointer:coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
